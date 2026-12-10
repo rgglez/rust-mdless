@@ -1,0 +1,19 @@
+[package]
+name = "mdless"
+version = "3.0.0"
+edition = "2021"
+description = "A pager like less, but for Markdown files: CommonMark/GFM via comrak, inspired by Brett Terpstra's mdless"
+license = "MIT"
+
+[dependencies]
+comrak = { version = "1.4", default-features = false, features = ["shortcodes"] }
+syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "default-themes", "regex-fancy"] }
+fancy-regex = "0.16"
+serde_yaml = "0.9"
+libc = "0.2"
+unicode-width = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

@@ -1,0 +1,11 @@
+Project A:
+	- task one @done(2020-01-01)
+	- task two @flag
+		note under task
+	Sub Project:
+		- sub task
+Project B: @tag
+	- task three
+	- task four
+	- task five
+	- task six

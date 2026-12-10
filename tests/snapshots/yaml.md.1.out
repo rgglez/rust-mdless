@@ -1,0 +1,90 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% title: My Doc              
+% Author:    Someone Special 
+% tags: [a, b]               
+% count: 5                   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Title [%title] and [%author] [%tags] [%count] [%missing] 
+
+Para with @tag(value) and @other and a
+footnote[^1] and second[^2].
+Line two of para
+hard break above. Math $x^2$ and \[y\] and
+$$z$$.
+
+[^1]: The first footnote.
+
+[^2]: Named footnote with emphasis.
+
+Term
+: Definition one
+: Definition two
+
+deleted at start and highlighted and
+super^script and strike.
+
+😄 :nonexistent_emoji: text 👍
+
+<div class="x">block html</div>
+
+Inline <span>html</span> here.<br>after br
+
+[[Wiki Link]] and <http://example.com/auto> and
+<me@example.com>
+
+> A long blockquote line that should be wrapped
+> because it is definitely longer than forty
+> columns wide.
+> Second line _emph_ **bold** _**both**_ `code`.
+
+1. one
+2. two
+   1. nested a
+   2. nested b
+3. three
+   * deep bullet
+   * another
+
+* item with [link][1] and ![img][2]
+* item two
+
+Setext H1 ======================================
+
+Setext H2 --------------------------------------
+
+H3 with ids {#custom} 
+
+H4 
+
+H5 
+
+H6 
+
+________________________________________________
+
+--[ ruby ]----------
+>def foo            
+>  puts "\n\t\\d"   
+>end                
+--------------------
+
+-----------------
+>indented code   
+>block           
+-----------------
+
+| Left        | Center | Right | None |
+|:------------|:------:|------:|------|
+| a           | [b][3] |     c | d    |
+| longer cell |   x    |    yy | `z`  |
+
+Ref link [text][4] and escaped *stars* and
+_under_.
+
+{{yaml-inc.md}}
+
+[1]: http://x.com "Title"
+[2]: pic.png "Pic"
+[3]: http://b.com
+[4]: http://ref.com "Ref Title"
