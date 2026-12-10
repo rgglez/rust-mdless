@@ -86,7 +86,7 @@ Boolean options written `--[no-]name` take a `no-` prefix to turn them off, for 
 
 ## Supported Markdown
 
-mdless supports CommonMark and GFM: tables, task lists, strikethrough and autolinks. It also supports these extensions:
+`mdless` supports CommonMark and GFM: tables, task lists, strikethrough and autolinks. It also supports these extensions:
 
 | Syntax | Feature |
 |---|---|
