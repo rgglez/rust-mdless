@@ -113,4 +113,9 @@ After an intended change, regenerate the snapshots with `UPDATE_SNAPSHOTS=1 carg
 
 ## License
 
-MIT. See `LICENSE`.
+Copyright (c) 2026 Rodolfo González González.
+
+Released under the [MIT License](https://opensource.org/licenses/MIT).
+See the [LICENSE](LICENSE) file for details. Based on
+[mdless](https://github.com/ttscoff/mdless), Copyright (c) 2021 Brett
+Terpstra, also under the MIT License.
