@@ -20,6 +20,18 @@ Everything is written in Rust:
     make install                 # to ~/.cargo/bin; PREFIX=/usr/local for elsewhere
     make help                    # all targets: test, clippy, fmt, audit, ...
 
+## Requirements
+
+`mdless` needs no other program to render Markdown. These programs are optional. They are used only to show images, with `-i`/`--images` or `-I`/`--all-images`:
+
+| Program | Used for |
+|---|---|
+| [imgcat](https://iterm2.com/documentation-images.html) | Draws images in terminals that support the iTerm2 inline image protocol, such as iTerm2 or WezTerm. If both imgcat and chafa are installed, mdless uses imgcat. |
+| [chafa](https://hpjansson.org/chafa/) | Draws images in other terminals. mdless picks the output format from the terminal: `kitty` in kitty, `iterm` in iTerm2, and `sixels` everywhere else. |
+| [curl](https://curl.se/) | Downloads remote images (`http://` or `https://` URLs) when `--images=remote` or `-I` is given. With imgcat, the image is piped straight into it. With chafa, the image is saved in a temporary `.mdless_tmp` directory in the current directory, which is deleted afterwards. |
+
+If neither imgcat nor chafa is on the `PATH`, mdless prints a warning and shows the image as Markdown text (`![alt](url)`). Without curl, remote images are not shown.
+
 ## Usage
 
     mdless [options] path
