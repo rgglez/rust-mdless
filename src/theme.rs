@@ -2,7 +2,7 @@
 
 use crate::rb::{self, c};
 use crate::{log, ERROR, INFO, WARN};
-use serde_yaml::{Mapping, Value};
+use saneyaml::{Mapping, Value};
 use std::fs;
 use std::path::Path;
 
@@ -10,7 +10,7 @@ use std::path::Path;
 pub const DEFAULT_THEME: &str = include_str!("default.theme");
 
 pub fn defaults() -> Value {
-    serde_yaml::from_str(DEFAULT_THEME).expect("default theme")
+    saneyaml::from_str(DEFAULT_THEME).expect("default theme")
 }
 
 pub fn config_dir() -> String {
@@ -59,14 +59,14 @@ pub fn dump(theme: &Value) -> String {
 }
 
 /// Psych's scalar style: double quotes for strings starting with a non-word
-/// character (and no `"`), libyaml's choice (via serde_yaml) otherwise.
+/// character (and no `"`), saneyaml's choice otherwise.
 pub fn scalar(v: &Value) -> String {
     match v {
         Value::String(s) if s.chars().next().is_some_and(|c| !(c.is_alphanumeric() || c == '_')) && !s.contains('"') && !s.contains('\n') => {
             format!("\"{}\"", s.replace('\\', "\\\\"))
         }
         Value::Null => String::new(),
-        _ => serde_yaml::to_string(v).unwrap_or_default().trim_end().to_string(),
+        _ => saneyaml::to_string(v).unwrap_or_default().trim_end().to_string(),
     }
 }
 
@@ -102,7 +102,7 @@ fn write_defaults(path: &str) {
 fn load_theme_file(theme_file: &str) -> Value {
     let merged = fs::read_to_string(theme_file)
         .map_err(|e| e.to_string())
-        .and_then(|s| serde_yaml::from_str::<Value>(&s).map_err(|e| e.to_string()))
+        .and_then(|s| saneyaml::from_str::<Value>(&s).map_err(|e| e.to_string()))
         .and_then(|v| match v {
             Value::Mapping(_) => Ok(deep_merge(defaults(), v)),
             _ => Err(format!("no implicit conversion of {} into Hash", if v.is_null() { "nil" } else { "String" })),
@@ -155,7 +155,7 @@ pub fn to_s(v: Option<&Value>) -> String {
         Some(Value::Bool(b)) => b.to_string(),
         Some(Value::Number(n)) => n.to_string(),
         Some(Value::Null) | None => String::new(),
-        Some(other) => serde_yaml::to_string(other).unwrap_or_default().trim().to_string(),
+        Some(other) => saneyaml::to_string(other).unwrap_or_default().trim().to_string(),
     }
 }
 

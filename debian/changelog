@@ -1,0 +1,5 @@
+mdless (3.0.0-1) unstable; urgency=medium
+
+  * Rust rewrite: CommonMark/GFM via comrak, syntax highlighting via syntect.
+
+ -- Rodolfo González González <rodolfo.gonzalez@gmail.com>  Thu, 10 Dec 2026 23:00:00 -0600

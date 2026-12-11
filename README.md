@@ -20,6 +20,14 @@ Everything is written in Rust:
     make install                 # to ~/.cargo/bin; PREFIX=/usr/local for elsewhere
     make help                    # all targets: test, clippy, fmt, audit, ...
 
+### Debian package
+
+    cargo install cargo-deb      # once
+    make deb                     # target/debian/mdless_<version>-1_<arch>.deb
+    sudo apt install ./target/debian/mdless_*.deb
+
+Before a new release, bump `version` in `Cargo.toml` and add a matching entry to `debian/changelog` (`dch -v <version>-1`).
+
 ## Requirements
 
 `mdless` needs no other program to render Markdown. These programs are optional. They are used only to show images, with `-i`/`--images` or `-I`/`--all-images`:

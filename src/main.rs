@@ -9,7 +9,7 @@ mod taskpaper;
 mod theme;
 
 use rb::{c, clen, is_match, lines, strip, uncolor, XC};
-use serde_yaml::Value;
+use saneyaml::Value;
 use std::collections::BTreeMap;
 use std::fmt;
 use std::io::{IsTerminal, Read, Write};
@@ -333,7 +333,7 @@ impl Opts {
 
 fn read_config(path: &str) -> BTreeMap<String, Value> {
     let Ok(text) = std::fs::read_to_string(path) else { return BTreeMap::new() };
-    match serde_yaml::from_str::<Value>(&text) {
+    match saneyaml::from_str::<Value>(&text) {
         Ok(Value::Mapping(m)) => m
             .into_iter()
             .map(|(k, v)| (theme::to_s(Some(&k)).trim_start_matches(':').to_string(), v))

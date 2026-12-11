@@ -2,14 +2,20 @@
 name = "mdless"
 version = "3.0.0"
 edition = "2021"
-description = "A pager like less, but for Markdown files: CommonMark/GFM via comrak, inspired by Brett Terpstra's mdless"
+description = "Terminal pager for Markdown files (CommonMark/GFM), like less"
 license = "MIT"
+authors = ["Rodolfo González González <rodolfo.gonzalez@gmail.com>"]
+repository = "https://github.com/rgglez/rust-mdless"
+homepage = "https://github.com/rgglez/rust-mdless"
+readme = "README.md"
+keywords = ["markdown", "pager", "terminal", "cli"]
+categories = ["command-line-utilities"]
 
 [dependencies]
 comrak = { version = "1.4", default-features = false, features = ["shortcodes"] }
 syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "default-themes", "regex-fancy"] }
 fancy-regex = "0.16"
-serde_yaml = "0.9"
+saneyaml = "0.3"
 libc = "0.2"
 unicode-width = "0.2"
 
@@ -17,3 +23,24 @@ unicode-width = "0.2"
 opt-level = 3
 lto = true
 strip = true
+
+# Debian package, built with `cargo deb` (see `make deb`).
+[package.metadata.deb]
+section = "text"
+priority = "optional"
+depends = "$auto"
+license-file = ["LICENSE", "0"]
+changelog = "debian/changelog"
+recommends = "chafa, curl"
+extended-description = """\
+mdless renders Markdown in the terminal with colors, syntax-highlighted \
+code blocks, tables, footnotes and task lists, and shows the result in a \
+pager. It parses CommonMark and GitHub Flavored Markdown. Images can be \
+drawn inline with chafa or imgcat. It is a Rust rewrite of Brett \
+Terpstra's mdless."""
+assets = [
+    ["target/release/mdless", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/mdless/", "644"],
+    ["CHANGELOG.md", "usr/share/doc/mdless/changelog", "644"],
+    ["CHANGES-FROM-RUBY.md", "usr/share/doc/mdless/README.ruby-migration.md", "644"],
+]

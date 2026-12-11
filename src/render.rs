@@ -502,7 +502,7 @@ impl<'a> R<'a> {
         let mut pad = String::new();
         if level <= 2 {
             let ch = match crate::theme::get(self.app.theme(), &[&h, "pad_char"]) {
-                Some(v @ serde_yaml::Value::String(_)) => crate::theme::to_s(Some(v)),
+                Some(v @ saneyaml::Value::String(_)) => crate::theme::to_s(Some(v)),
                 _ => if level == 1 { "=" } else { "-" }.to_string(),
             };
             let len = vis(&text) + 1;

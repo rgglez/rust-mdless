@@ -14,6 +14,7 @@
 #  fmt           Auto-format all source files with rustfmt.
 #  fmt-check     Check formatting without modifying files (useful in CI).
 #  audit         Run cargo-audit to check for known vulnerabilities.
+#  deb           Build a Debian package (.deb) with cargo-deb.
 #  install       Install the release binary to $(INSTALL_PREFIX)/bin.
 #  uninstall     Remove the installed binary.
 #  clean         Remove build artefacts (target/).
@@ -64,7 +65,7 @@ SOURCES := $(shell find src tests -name '*.rs' 2>/dev/null) \
 .DEFAULT_GOAL := all
 
 .PHONY: all build release test test-unit test-int snapshots check \
-        clippy fmt fmt-check audit install uninstall clean help _check-cargo
+        clippy fmt fmt-check audit deb install uninstall clean help _check-cargo
 
 # Guard: emit an actionable error when cargo cannot be found, which happens
 # most often when running `sudo make install` and sudo resets HOME to /root.
@@ -156,6 +157,19 @@ audit:
 	    exit 1; \
 	}
 	$(CARGO) audit
+
+# ---------------------------------------------------------------------------
+# Packaging
+
+## deb: Build a Debian package in target/debian/ (requires cargo-deb).
+deb:
+	@command -v cargo-deb >/dev/null 2>&1 || { \
+	    echo "cargo-deb not found.  Install it with:"; \
+	    echo "  cargo install cargo-deb"; \
+	    exit 1; \
+	}
+	$(CARGO) deb $(CARGO_ARGS)
+	@ls -1 $(TARGET_DIR)/debian/*.deb
 
 # ---------------------------------------------------------------------------
 # Install / uninstall
